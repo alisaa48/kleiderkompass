@@ -12,16 +12,20 @@
         font-size: 24px;
       } 
 
-      .markenfarbe {
-        color: #083d70;
-      }
-
       .nav-link {
         color: #083d70;
       }
 
       .nav-link:hover {
         color: #062d52;
+      }
+
+      footer a {
+        color: #083d70;
+      }
+
+      footer a:hover {
+        color: #083d70;
       }
 
       .btn-primary {
@@ -79,9 +83,19 @@
     <main class="container">
       <div class="row g-4">
         <div class="col-lg-4 col-sm-12">
-          <h2>Willkommen beim KleiderKompass</h2>
+          <h2>Willkommen beim KleiderKompass!</h2>
           <p>
             Registriere deine Kleiderspende und unterstütze Menschen in Krisengebieten.
+          </p>
+
+          <h3 class="h5 mt-4 mb-3">So funktioniert es:</h3>
+
+          <p>
+            Wähle aus, ob du deine Kleiderspende an unserer Geschäftsstelle abgeben oder durch unser Sammelfahrzeug abholen lassen möchtest.
+          </p>
+
+          <p>
+            Anschließend wählst du die Art der Kleidung und das Krisengebiet aus, das du unterstützen möchtest.
           </p>
         </div>
 
@@ -95,10 +109,14 @@
                 <label for="uebergabeart" class="form-label">
                   Wie möchtest du deine Kleiderspende übergeben?
                 </label>
+
                 <select id="uebergabeart" name="uebergabeart" class="form-select">
-                  <option value="geschaeftsstelle">Persönliche Übergabe</option>
-                  <option value="abholung">Abholung</option>
+                  <option value="">Bitte auswählen</option>
+                  <option value="geschaeftsstelle">Persönliche Übergabe an der Geschäftsstelle</option>
+                  <option value="abholung">Abholung durch Sammelfahrzeug</option>
                 </select>
+
+                <p id="fehler-uebergabe" class="text-danger small mt-1 mb-0"></p>
               </div>
 
               <div class="mb-3">
@@ -106,10 +124,16 @@
                   Krisengebiet auswählen:
                 </label>
                 <select id="krisengebiet" name="krisengebiet" class="form-select">
+
                   <option value="">Bitte auswählen</option>
-                  <option value="ukraine">Ukraine</option>
-                  <option value="sudan">Sudan</option>
+                  <option value="Ukraine">Ukraine</option>
+                  <option value="Sudan">Sudan</option>
+                  <option value="Jemen">Jemen</option>
+                  <option value="Demokratische Republik Kongo">Demokratische Republik Kongo</option>
+
                 </select>
+
+                <p id="fehler-krisengebiet" class="text-danger small mt-1 mb-0"></p>
               </div>
 
               <div class="mb-3">
@@ -118,33 +142,45 @@
                 </label>
                 <select id="kleidungsart" name="kleidungsart" class="form-select">
                   <option value="">Bitte auswählen</option>
-                  <option value="jacken">Jacken</option>
-                  <option value="hosen">Hosen</option>
-                  <option value="shirts">T-Shirts</option>
-                  <option value="schuhe">Schuhe</option>
+                  <option value="Jacken">Jacken</option>
+                  <option value="Hosen">Hosen</option>
+                  <option value="T-Shirts">T-Shirts</option>
+                  <option value="Schuhe">Schuhe</option>
                 </select>
+
+                <p id="fehler-kleidungsart" class="text-danger small mt-1 mb-0"></p>
               </div>
 
               <div id="abholadresse" class="mb-3">
-                <p>Abholadresse:</p>
+                <p><strong>Abholadresse:</strong></p>
+
+                <p class="text-secondary small">
+                  Hinweis: Unser Abholservice kann nur in der Postleitregion 10 beauftragt werden.
+                </p>
 
                 <label for="strasse" class="form-label">
                   Straße und Hausnummer
                 </label>
                 <input type="text" id="strasse" name="strasse" class="form-control mb-2" placeholder="Straße und Hausnummer">
 
+                <p id="fehler-strasse" class="text-danger small mt-1 mb-2"></p>
+
                 <label for="plz" class="form-label">
                   Postleitzahl
                 </label>
                 <input type="text" id="plz" name="plz" class="form-control mb-2" placeholder="Postleitzahl">
 
+                <p id="fehler-plz" class="text-danger small mt-1 mb-2"></p>
+
                 <label for="ort" class="form-label">
                   Ort
                 </label>
                 <input type="text" id="ort" name="ort" class="form-control" placeholder="Ort">
+
+                <p id="fehler-ort" class="text-danger small mt-1 mb-0"></p>
               </div>
 
-              <input type="submit" class="btn btn-primary" value="Registrierung prüfen">
+              <input type="submit" class="btn btn-primary" value="Spende registrieren">
 
             </form>
           </section>
@@ -171,17 +207,12 @@
             <strong>Rechtliche Hinweise</strong>
           </p>
 
-          <p class="small mb-2">
-            <strong>Impressum:</strong>
-            KleiderKompass ist ein fiktiver Verein.
-            Diese Webseite dient ausschließlich dem Projekt.
+          <p class="small mb-0">
+            <a href="impressum.html">Impressum</a>
+            |
+            <a href="datenschutz.html">Datenschutz</a>
           </p>
 
-          <p class="small mb-0">
-            <strong>Datenschutz:</strong>
-            Registrierungsdaten werden vorübergehend im Browser gespeichert.
-            Es erfolgt keine Übermittlung der Daten an einen Server.
-          </p>
         </div>
 
       </div>
@@ -190,28 +221,115 @@
 
     <script>
       let uebergabe = document.querySelector('select[name="uebergabeart"]');
-      let adresse = document.querySelector("#abholadresse");
+      let krisengebietFeld = document.querySelector('select[name="krisengebiet"]');
+      let kleidungsartFeld = document.querySelector('select[name="kleidungsart"]');
 
+      let adresse = document.querySelector("#abholadresse");
+      
+      //Bereiche für Fehlermeldungen auswählen
+      let fehlerUebergabe = document.querySelector("#fehler-uebergabe");
+      let fehlerKrisengebiet = document.querySelector("#fehler-krisengebiet");
+      let fehlerKleidungsart = document.querySelector("#fehler-kleidungsart");
+
+      //Abholadresse ausblenden
       adresse.style["display"] = "none";
 
+      //auf Änderung der Übergabeart reagieren
       uebergabe.onchange = function() {
         if (uebergabe.value === "abholung") {
           adresse.style["display"] = "block";
         } else {
           adresse.style["display"] = "none";
         }
+
+        //Fehlermarkierung entfernen
+        uebergabe.style["border-color"] = "";
+        fehlerUebergabe.innerText = "";
       };
 
+      //Fehlermarkierung beim Krisengebiet entfernen
+      krisengebietFeld.onchange = function() {
+        krisengebietFeld.style["border-color"] = "";
+        fehlerKrisengebiet.innerText = "";
+      };
+
+      //Fehlermarkierung bei Kleidungsart entfernen
+      kleidungsartFeld.onchange = function() {
+        kleidungsartFeld.style["border-color"] = "";
+        fehlerKleidungsart.innerText = "";
+      };
+
+      let strasseFeld = document.querySelector('input[name="strasse"]');
+      let plzFeld = document.querySelector('input[name="plz"]');
+      let ortFeld = document.querySelector('input[name="ort"]');
+
+      let fehlerStrasse = document.querySelector("#fehler-strasse");
+      let fehlerPlz = document.querySelector("#fehler-plz");
+      let fehlerOrt = document.querySelector("#fehler-ort");
+
+      //Fehlermarkierung bei Straße entfernen
+      strasseFeld.onchange = function() {
+        strasseFeld.style["border-color"] = "";
+        fehlerStrasse.innerText = "";
+      };
+
+      //Fehlermarkierung bei Plz entfernen
+      plzFeld.onchange = function() {
+        plzFeld.style["border-color"] = "";
+        fehlerPlz.innerText = "";
+      };
+
+      //Fehlermarkierung bei Ort entfernen
+      ortFeld.onchange = function() {
+        ortFeld.style["border-color"] = "";
+        fehlerOrt.innerText = "";
+      };
+
+      //Absenden des Formulars überprüfen
       document.querySelector("form").onsubmit = function() {
 
-        let krisengebiet = document.querySelector('select[name="krisengebiet"]').value;
-        let kleidungsart = document.querySelector('select[name="kleidungsart"]').value;
+        let krisengebiet = krisengebietFeld.value;
+        let kleidungsart = kleidungsartFeld.value;
 
-        //Krisengebiet und Kleidungsart müssen ausgewählt sein
-        if (krisengebiet ==="" || kleidungsart === "") {
-          alert("Bitte Krisengebiet und Kleidungsart auswählen.");
-          return false;
-        }
+        //Fehlermarkierungen zurücksetzen
+        uebergabe.style["border-color"] = "";
+        krisengebietFeld.style["border-color"] = "";
+        kleidungsartFeld.style["border-color"] = "";
+
+        fehlerUebergabe.innerText = "";
+        fehlerKrisengebiet.innerText = "";
+        fehlerKleidungsart.innerText = "";
+
+        strasseFeld.style["border-color"] = "";
+        plzFeld.style["border-color"] = "";
+        ortFeld.style["border-color"] = "";
+
+        fehlerStrasse.innerText = "";
+        fehlerPlz.innerText = "";
+        fehlerOrt.innerText = "";
+
+        let fehlerVorhanden = false;
+
+        //Übergabeart prüfen
+        if (uebergabe.value === "") {
+          uebergabe.style["border-color"] = "#dc3545";
+          fehlerUebergabe.innerText = "Bitte wähle eine Übergabeart aus.";
+          fehlerVorhanden = true;
+        } 
+
+        //Krisengebiet prüfen
+        if (krisengebiet === "") {
+          krisengebietFeld.style["border-color"] = "#dc3545";
+          fehlerKrisengebiet.innerText = "Bitte wähle ein Krisengebiet aus.";
+          fehlerVorhanden = true;
+        } 
+
+        //Kleidungsart prüfen
+        if (kleidungsart === "") {
+          kleidungsartFeld.style["border-color"] = "#dc3545";
+          fehlerKleidungsart.innerText = "Bitte wähle eine Kleidungsart aus.";
+          fehlerVorhanden = true;
+        } 
 
         //Variablen für Adresse
           let strasse = "";
@@ -221,40 +339,65 @@
           //bei Abholung die Adresse überprüfen
           if (uebergabe.value === "abholung") {
 
-            strasse = document.querySelector('input[name="strasse"]').value.trim();
-            ort = document.querySelector('input[name="ort"]').value.trim();
-            plz = document.querySelector('input[name="plz"]').value.trim();
+            strasse = strasseFeld.value.trim();
+            ort = ortFeld.value.trim();
+            plz = plzFeld.value.trim();
 
-          //prüft, ob Straße und Ort eingetragen sind
-          if (strasse.length === 0 || ort.length === 0) {
-            alert("Bitte Straße und Ort eingeben.");
-            return false;
-          }
-      
-          //prüft Länge der plz
-          if (plz.length !== 5) {
-            alert("Ungültige Postleitzahl");
-            return false;
+          //prüft, ob Straße eingetragen ist
+          if (strasse.length === 0) {
+            strasseFeld.style["border-color"] = "#dc3545";
+            fehlerStrasse.innerText = "Bitte gib Straße und Hausnummer ein.";
+            fehlerVorhanden = true;
           }
 
-          //prüft für plz, ob nur Ziffern enthalten sind
+          //prüft, ob Ort eingetragen ist
+          if (ort.length === 0) {
+            ortFeld.style["border-color"] = "#dc3545";
+            fehlerOrt.innerText = "Bitte gib einen Ort an.";
+            fehlerVorhanden = true;
+          }
+
+          //prüft für Plz, ob nur Ziffern enthalten sind
+          let gueltigeZiffern = true;
+
           for (let i = 0; i < plz.length; i++) {
             let zeichen = plz.slice(i, i + 1);
 
             if (zeichen < "0" || zeichen > "9") {
-              alert("Die Postleitzahl darf nur Ziffern enthalten.");
-              return false;
+              gueltigeZiffern = false;
             }
           }
+      
+          //prüft die Plz auf Vollständigkeit, Ziffern, Länge und Region
+          if (plz.length === 0) {
+            plzFeld.style["border-color"] = "#dc3545";
+            fehlerPlz.innerText = "Bitte gib eine Postleitzahl ein.";
+            fehlerVorhanden = true;
+          } else if (gueltigeZiffern === false) {
 
-          //prüft Bereich der plz
-          if (plz.slice(0,2) !== "10") {
-            alert("Eine Abholung ist in diesem Bereich nicht möglich");
-            return false;
+            plzFeld.style["border-color"] = "#dc3545";
+            fehlerPlz.innerText = "Die Postleitzahl darf nur Ziffern enthalten.";
+            fehlerVorhanden = true;
+          } else if (plz.length !== 5) {
+
+            plzFeld.style["border-color"] = "#dc3545";
+            fehlerPlz.innerText = "Die Postleitzahl ist ungültig.";
+            fehlerVorhanden = true;
+          } else if (plz.slice(0,2) !== "10") {
+
+            plzFeld.style["border-color"] = "#dc3545";
+            fehlerPlz.innerText = "Eine Abholung ist nur in der Postleitregion 10 möglich.";
+            fehlerVorhanden = true;
+
           }
         }
 
-        //Zeitpunkt der Spende
+      //bei fehlerhaften Angaben Registrierung abbrechen
+      if (fehlerVorhanden === true) {
+        return false;
+      }
+
+        //Zeitpunkt der Registrierung erfassen
         let jetzt = new Date();
 
         //Registrierungsdaten zusammenfassen
@@ -272,13 +415,12 @@
           })
         };
 
-        //Daten vorübergehend im Browser speichern
+        //Daten vorübergehend im Browser speichern für die Bestätigungsseite
         sessionStorage.setItem("kleiderspende", JSON.stringify(spende));
 
         //Bestätigungsseite öffnen
         window.location.href = "bestaetigung.html";
         return false;
-
       };
     </script>
   </body>

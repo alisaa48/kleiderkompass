@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
   <head>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bestätigung</title>
     <link rel="stylesheet"
@@ -23,6 +24,14 @@
         color: #062d52;
       }
 
+      footer a {
+        color: #083d70;
+      }
+
+      footer a:hover {
+        color: #083d70;
+      }
+
       .btn-primary {
         background-color: #083d70;
         border-color: #083d70;
@@ -38,8 +47,6 @@
     <header class="container py-3 mb-4 border-bottom">
 
       <div class="row align-items-center">
-
-        <div class="row align-items-center">
 
         <div class="col-lg-6 col-sm-12">
           <div class="d-flex align-items-center gap-3">
@@ -86,9 +93,9 @@
               Registrierung erfolgreich!
             </h2>
 
-            <p>Vielen Dank für deine Kleiderspende.</p>
+            <p id="bestaetigungstext"></p>
 
-            <h3 class="mb-4">Deine Angaben:</h3>
+            <h4 class="mt-4 mb-3">Deine Angaben:</h4>
 
             <p id="anzeige-kleidungsart"></p>
             <p id="anzeige-krisengebiet"></p>
@@ -126,25 +133,20 @@
             <strong>Rechtliche Hinweise</strong>
           </p>
 
-          <p class="small mb-2">
-            <strong>Impressum:</strong>
-            KleiderKompass ist ein fiktiver Verein.
-            Diese Webseite dient ausschließlich dem Projekt.
+          <p class="small mb-0">
+            <a href="impressum.html">Impressum</a>
+            |
+            <a href="datenschutz.html">Datenschutz</a>
           </p>
 
-          <p class="small mb-0">
-            <strong>Datenschutz:</strong>
-            Registrierungsdaten werden vorübergehend im Browser gespeichert.
-            Es erfolgt keine Übermittlung der Daten an einen Server.
-          </p>
         </div>
 
       </div>
-      
+
     </footer>
 
     <script>
-      //gespeicherte Registrierungsdaten ausleen
+      //gespeicherte Registrierungsdaten auslesen
       let gespeicherteDaten = sessionStorage.getItem("kleiderspende");
 
       //prüfen, ob Daten aus Registrierung vorhanden sind
@@ -156,23 +158,28 @@
         //Kleidungsart und Krisengebiet anzeigen
         document.querySelector("#anzeige-kleidungsart").innerText = "Kleidungsart: " + spende.kleidungsart; 
         
-        document.querySelector("#anzeige-krisengebiet").innerText = "Krisengebiet " + spende.krisengebiet;
+        document.querySelector("#anzeige-krisengebiet").innerText = "Krisengebiet: " + spende.krisengebiet;
 
         document.querySelector("#anzeige-datum").innerText = "Datum: " + spende.datum;
 
         document.querySelector("#anzeige-uhrzeit").innerText = "Uhrzeit: " + spende.uhrzeit;
 
-        //richtigen Ort der entsprechenden Übergabeart anzeigen
+        //Bestätigungstext + Übergabeort abhängig von der Übergabeart anzeigen
         if(spende.uebergabeart === "abholung") {
 
-          document.querySelector("#anzeige-uebergabeart").innerText = "Übergabeart: Abholung";
+          document.querySelector("#bestaetigungstext").innerText = "Deine Kleiderspende wurde zur Abholung angemeldet.";
+
+          document.querySelector("#anzeige-uebergabeart").innerText = "Übergabeart: Abholung durch Sammelfahrzeug";
 
           document.querySelector("#anzeige-ort").innerText = "Abholadresse: " + spende.strasse + ", " + spende.plz + " " + spende.ort;
+
         } else {
 
-          document.querySelector("#anzeige-uebergabeart").innerText = "Übergabeart: Persönliche Übergabe";
+          document.querySelector("#bestaetigungstext").innerText = "Deine Kleiderspende wurde für die Übergabe an unserer Geschäftsstelle registriert.";
 
-          document.querySelector("#anzeige-ort").innerText = "Ort: Geschäftsstelle, 10115 Berlin-Mitte";
+          document.querySelector("#anzeige-uebergabeart").innerText = "Übergabeart: Übergabe an der Geschäftsstelle";
+
+          document.querySelector("#anzeige-ort").innerText = "Ort der Übergabe: Geschäftsstelle, 10115 Berlin-Mitte";
         }
 
       } else {
